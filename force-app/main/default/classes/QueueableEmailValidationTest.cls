@@ -24,7 +24,14 @@ private class QueueableEmailValidationTest {
     }
 
     private static Contact createContact() {
-        Contact contact = new Contact(LastName = 'Queueable Test', Email = 'queueable@example.com');
+        Account account = new Account(Name = 'Queueable Email Test Account');
+        insert account;
+
+        Contact contact = new Contact(
+            LastName = 'Queueable Test',
+            Email = 'queueable@example.com',
+            AccountId = account.Id
+        );
         insert contact;
         return contact;
     }

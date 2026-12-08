@@ -2,9 +2,22 @@
 private class ContactClassTest {
     @testSetup
     static void makeContacts() {
+        Account account = new Account(Name = 'Contact Test Account');
+        insert account;
+
         insert new List<Contact>{
-            new Contact(FirstName = 'Avery', LastName = 'Stone', Email = 'avery@example.com'),
-            new Contact(FirstName = 'Jordan', LastName = 'Reed', Email = 'jordan@example.com')
+            new Contact(
+                FirstName = 'Avery',
+                LastName = 'Stone',
+                Email = 'avery@example.com',
+                AccountId = account.Id
+            ),
+            new Contact(
+                FirstName = 'Jordan',
+                LastName = 'Reed',
+                Email = 'jordan@example.com',
+                AccountId = account.Id
+            )
         };
     }
 
