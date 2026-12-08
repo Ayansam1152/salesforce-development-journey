@@ -54,5 +54,14 @@ private class PaymentTransactionTriggerHandlerTest {
 
         System.assertEquals(expectedBookingStatus, updatedBookingRec.Status__c);
         System.assertEquals(expectedPaymentStatus, updatedBookingRec.Payment_Status__c);
+
+        delete payment;
+
+        Booking__c bookingAfterDelete = [
+            SELECT Status__c, Payment_Status__c
+            FROM Booking__c
+            WHERE Id = :bookingRec.Id
+        ];
+        System.assertEquals(Constants.BOOKING_PARTIAL_PAID, bookingAfterDelete.Payment_Status__c);
     }
 }

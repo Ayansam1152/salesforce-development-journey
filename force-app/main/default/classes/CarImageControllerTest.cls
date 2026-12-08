@@ -43,4 +43,20 @@ private class CarImageControllerTest {
         Car_Image__c createdImage = [SELECT Primary_Image__c FROM Car_Image__c WHERE Car__c = :car.Id];
         System.assertEquals(false, createdImage.Primary_Image__c);
     }
+
+    @isTest
+    static void rejectsMissingContentVersion() {
+        Car__c car = TestDataFactory.createCars(1)[0];
+
+        try {
+            CarImageController.createFile(
+                '069000000000000AAA',
+                String.valueOf(car.Id),
+                false
+            );
+            System.assert(false, 'Expected an AuraHandledException');
+        } catch (AuraHandledException e) {
+            System.assertNotEquals(null, e.getMessage());
+        }
+    }
 }

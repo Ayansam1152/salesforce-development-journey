@@ -11,6 +11,7 @@ private class AccountClassTest {
         insert new Contact(
             FirstName = 'Test',
             LastName = 'Contact',
+            Email = 'test.contact@example.com',
             AccountId = accounts[0].Id
         );
     }
