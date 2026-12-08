@@ -1,7 +1,6 @@
-
 import { MessageContext, subscribe, unsubscribe } from 'lightning/messageService';
 import { LightningElement, wire, api } from 'lwc';
-import Surya from '@salesforce/messageChannel/surya__c';
+import Surya from '@salesforce/messageChannel/Surya__c';
 import getAccountContacts from '@salesforce/apex/AccountClass.getAccountContacts';
 import LightningConfirm from "lightning/confirm";
 import { deleteRecord } from 'lightning/uiRecordApi';
