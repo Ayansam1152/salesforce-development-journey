@@ -1,7 +1,7 @@
 import { LightningElement, api, wire } from 'lwc';
 import getAccounts from '@salesforce/apex/AccountClass.getAccounts';
 import { MessageContext, publish } from 'lightning/messageService';
-import Surya from '@salesforce/messageChannel/surya__c';
+import Surya from '@salesforce/messageChannel/Surya__c';
 
 export default class AccountChild2 extends LightningElement {
     @api searchTextChild2;
