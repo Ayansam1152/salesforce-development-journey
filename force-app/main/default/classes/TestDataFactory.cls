@@ -24,12 +24,19 @@ public class TestDataFactory {
     // create Contact
     public static List<Contact> createContacts(Integer numberOfContacts) {
         List<Contact> contacts = new List<Contact>();
+
+        Account account;
+        if (numberOfContacts > 0) {
+            account = new Account(Name = 'Test Account');
+            insert account;
+        }
         
         for (Integer i = 0; i < numberOfContacts; i++) {
             contacts.add(new Contact(
                 FirstName = 'TestFirstName' + i,
-            LastName = 'TestLastName' + i,
-            Email = 'test' + i + '@gmail.com'
+                LastName = 'TestLastName' + i,
+                Email = 'test' + i + '@gmail.com',
+                AccountId = account.Id
                 ));
         }
         

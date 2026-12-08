@@ -32,23 +32,131 @@ private class CarAvailabilityRestAPITest {
     public static void getAvailableCars()
     {
         Test.startTest();
-        RestRequest req = new RestRequest();
-        RestResponse res = new RestResponse();
-        
-        req.params.put('startDate', formatDate(Date.today().addDays(10)));
-        req.params.put('endDate', formatDate(Date.today().addDays(15)));
-        req.params.put('location', 'Pune');
-        
-        RestContext.request = req;
-        RestContext.response = res;
-        
-        CarAvailabilityRestAPI.ResponseWrapper response = CarAvailabilityRestAPI.getAvailableCars();
+        CarAvailabilityRestAPI.ResponseWrapper response = requestCars(
+            formatDate(Date.today().addDays(10)),
+            formatDate(Date.today().addDays(15)),
+            'Pune',
+            null,
+            null
+        );
         
         Test.stopTest();
         
         // System.debug(response);
         System.assertEquals(true, response.isSuccess);
         System.assertEquals(200, RestContext.response.statusCode);
+    }
+
+    @isTest
+    static void returnsBadRequestWhenDatesAreMissing() {
+        CarAvailabilityRestAPI.ResponseWrapper response = requestCars(
+            null,
+            formatDate(Date.today().addDays(1)),
+            'Pune',
+            null,
+            null
+        );
+
+        System.assertEquals(false, response.isSuccess);
+        System.assertEquals(400, RestContext.response.statusCode);
+        System.assertEquals('Start date and end date are required', response.message);
+    }
+
+    @isTest
+    static void returnsBadRequestWhenLocationIsMissing() {
+        CarAvailabilityRestAPI.ResponseWrapper response = requestCars(
+            formatDate(Date.today().addDays(1)),
+            formatDate(Date.today().addDays(2)),
+            ' ',
+            null,
+            null
+        );
+
+        System.assertEquals(false, response.isSuccess);
+        System.assertEquals(400, RestContext.response.statusCode);
+        System.assertEquals('Location is required', response.message);
+    }
+
+    @isTest
+    static void returnsBadRequestWhenDatesAreInvalidOrReversed() {
+        CarAvailabilityRestAPI.ResponseWrapper invalidDateResponse = requestCars(
+            'not-a-date',
+            'also-not-a-date',
+            'Pune',
+            null,
+            null
+        );
+
+        System.assertEquals(false, invalidDateResponse.isSuccess);
+        System.assertEquals(400, RestContext.response.statusCode);
+        System.assert(invalidDateResponse.message.startsWith('Invalid date format.'));
+
+        CarAvailabilityRestAPI.ResponseWrapper reversedDateResponse = requestCars(
+            formatDate(Date.today().addDays(2)),
+            formatDate(Date.today().addDays(1)),
+            'Pune',
+            null,
+            null
+        );
+
+        System.assertEquals(false, reversedDateResponse.isSuccess);
+        System.assertEquals(400, RestContext.response.statusCode);
+        System.assertEquals('Start date cannot be after end date', reversedDateResponse.message);
+    }
+
+    @isTest
+    static void appliesOptionalFiltersAndReturnsEmptyResults() {
+        CarAvailabilityRestAPI.ResponseWrapper filteredResponse = requestCars(
+            formatDate(Date.today().addDays(10)),
+            formatDate(Date.today().addDays(15)),
+            'Pune',
+            'Petrol',
+            'Automatic'
+        );
+        System.assertEquals(true, filteredResponse.isSuccess);
+        System.assertEquals(1, filteredResponse.availableCars.size());
+
+        CarAvailabilityRestAPI.ResponseWrapper emptyResponse = requestCars(
+            formatDate(Date.today().addDays(10)),
+            formatDate(Date.today().addDays(15)),
+            'No Matching Location',
+            null,
+            null
+        );
+        System.assertEquals(false, emptyResponse.isSuccess);
+        System.assertEquals(200, RestContext.response.statusCode);
+        System.assertEquals(0, emptyResponse.availableCars.size());
+    }
+
+    private static CarAvailabilityRestAPI.ResponseWrapper requestCars(
+        String startDate,
+        String endDate,
+        String location,
+        String fuelType,
+        String transmissionType
+    ) {
+        RestRequest req = new RestRequest();
+        RestResponse res = new RestResponse();
+
+        if (startDate != null) {
+            req.params.put('startDate', startDate);
+        }
+        if (endDate != null) {
+            req.params.put('endDate', endDate);
+        }
+        if (location != null) {
+            req.params.put('location', location);
+        }
+        if (fuelType != null) {
+            req.params.put('fuelType', fuelType);
+        }
+        if (transmissionType != null) {
+            req.params.put('transmissionType', transmissionType);
+        }
+
+        RestContext.request = req;
+        RestContext.response = res;
+        return CarAvailabilityRestAPI.getAvailableCars();
     }
     
     private static String formatDate(Date inputDate){

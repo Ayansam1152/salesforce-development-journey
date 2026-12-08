@@ -37,7 +37,7 @@ trigger EventSpeakerTrigger on EventSpeakers__c (before insert, before update) {
             DateTime currentEventStartDateTime = requestEventStartDateTimeMap.get(es.Event__c);
             
             for(EventSpeakers__c existingES : existingEventSpeakerList){
-                if(existingES.Speaker__c == es.Speaker__c && existingES.Event__r.Start_DateTime__c == currentEventStartDateTime){
+                if(existingES.Id != es.Id && existingES.Speaker__c == es.Speaker__c && existingES.Event__r.Start_DateTime__c == currentEventStartDateTime){
                     es.addError('Speaker is already assigned to another event at the same time.');
                 }
             }

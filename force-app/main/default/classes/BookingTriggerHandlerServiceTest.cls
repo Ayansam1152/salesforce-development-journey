@@ -68,4 +68,32 @@ private class BookingTriggerHandlerServiceTest {
         System.assertEquals(updatedBooking.Total_Paid_Amount__c, updatedCar.Total_Bookings_Value__c, 'Car value does not meet the expected value');
         
     }
+
+    @isTest
+    static void detectsOverlappingBooking() {
+        Booking__c existingBooking = [
+            SELECT Id, Customer__c, Car__c, Start_Date_Time__c, End_Date_Time__c
+            FROM Booking__c
+            LIMIT 1
+        ];
+
+        Booking__c overlappingBooking = new Booking__c(
+            Customer__c = existingBooking.Customer__c,
+            Car__c = existingBooking.Car__c,
+            Start_Date_Time__c = existingBooking.Start_Date_Time__c.addHours(1),
+            End_Date_Time__c = existingBooking.End_Date_Time__c.addHours(1),
+            Status__c = Constants.BOOKING_PENDING,
+            Payment_Status__c = Constants.BOOKING_PENDING,
+            Final_Booking_Price__c = 300
+        );
+
+        BookingTriggerHandlerService.handleOverlapBooking(
+            new List<Booking__c>{ overlappingBooking }
+        );
+
+        System.assert(
+            overlappingBooking.hasErrors(),
+            'Expected the overlapping booking to fail validation'
+        );
+    }
 }
