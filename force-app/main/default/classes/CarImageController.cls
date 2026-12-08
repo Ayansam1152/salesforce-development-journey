@@ -41,15 +41,8 @@ public with sharing class CarImageController {
     
     @AuraEnabled(cacheable = true)
     public static List<Car_Image__c> getCarImages(Id carId){
-        try {
-            List<Car_Image__c> images = [Select Id, Car__r.Name, Image_Url__c from Car_Image__c Where Car__c =: carId];
-            System.debug('Car Images loaded size '+images.size());
-            return images;
-        } catch (Exception e) {
-            Log logger = Log.get();
-            logger.publish(e.getMessage());
-            
-            throw new AuraHandledException(e.getMessage());
-        }
+        List<Car_Image__c> images = [Select Id, Car__r.Name, Image_Url__c from Car_Image__c Where Car__c =: carId];
+        System.debug('Car Images loaded size '+images.size());
+        return images;
     }
 }

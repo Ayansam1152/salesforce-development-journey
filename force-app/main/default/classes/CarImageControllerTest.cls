@@ -59,4 +59,31 @@ private class CarImageControllerTest {
             System.assertNotEquals(null, e.getMessage());
         }
     }
+
+    @isTest
+    static void handlesInvalidCarLookupDuringImageInsert() {
+        ContentVersion fileVersion = new ContentVersion(
+            Title = 'Invalid car photo',
+            PathOnClient = 'invalid-car-photo.jpg',
+            VersionData = Blob.valueOf('image contents')
+        );
+        insert fileVersion;
+        fileVersion = [SELECT Id, ContentDocumentId FROM ContentVersion WHERE Id = :fileVersion.Id];
+
+        String missingCarId =
+            Car__c.SObjectType.getDescribe().getKeyPrefix() + '000000000000AAA';
+
+        Test.startTest();
+        CarImageController.createFile(
+            String.valueOf(fileVersion.ContentDocumentId),
+            missingCarId,
+            false
+        );
+        Test.stopTest();
+
+        System.assertEquals(
+            0,
+            [SELECT COUNT() FROM Car_Image__c]
+        );
+    }
 }
