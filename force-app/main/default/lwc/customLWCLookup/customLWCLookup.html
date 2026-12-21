@@ -1,0 +1,34 @@
+<template>
+    <div class="slds-m-around_medium">
+        <template if:false={selectedRecord}>
+            <c-lwc-search-component onsearch={handleSearch} search-label={label}
+                is-required="true"></c-lwc-search-component>
+        </template>
+    </div>
+
+    <div class="slds-m-around_medium">
+        <template if:false={selectedRecord}>
+            <template lwc:if={records}>
+                <template for:each={records} for:item="rec">
+                    <ul key={rec.id} class="slds-listbox slds-scrollable_y">
+                        <c-lwc-record-list record={rec} icon-name={iconName} parent-field={parentField}
+                            onselect={handleSelect}></c-lwc-record-list>
+                    </ul>
+                </template>
+            </template>
+        </template>
+        <template if:true={selectedRecord}>
+            <label class="slds-form-element__label" for="unique-id-of-input">
+                {label}
+            </label>
+            <div class="slds-pill_container">
+                <lightning-pill class="pillSize" href="Javascript:void(0);" label={selectedRecord.Name}
+                    name={selectedRecord.Name} onremove={handleRemove}>
+                    <lightning-icon icon-name={iconName} variant="circle" alternative-text={objectApiName}>
+
+                    </lightning-icon>
+                </lightning-pill>
+            </div>
+        </template>
+    </div>
+</template>

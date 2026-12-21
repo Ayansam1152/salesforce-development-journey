@@ -1,0 +1,14 @@
+<template>
+    <lightning-card variant="Narrow" title="Lookup Demo" icon-name="standard:record">
+        <div class="slds-m-around_small">
+            <c-custom-l-w-c-lookup parent-field="AccountId" field-api-name="Name" object-api-name="Contact"
+                label="Parent Account" icon-name="standard:contact">
+            </c-custom-l-w-c-lookup>
+        </div>
+        <div class="slds-m-around_small">
+            <c-custom-l-w-c-lookup parent-field="ParentId" field-api-name="CaseNumber" object-api-name="Case"
+                label="Parent Case" icon-name="standard:case">
+            </c-custom-l-w-c-lookup>
+        </div>
+    </lightning-card>
+</template>
