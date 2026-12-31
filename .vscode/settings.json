@@ -8,7 +8,7 @@
   "xml.preferences.showSchemaDocumentationType": "none",
   "salesforce.agentforceVibesAutocomplete.enableAutocompletionsByFileType": {
     "apex": true,
-    "javascript": false,
+    "javascript": true,
     "css": true,
     "html": true
   },
