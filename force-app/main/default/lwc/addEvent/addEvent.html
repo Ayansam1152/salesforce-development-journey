@@ -1,0 +1,36 @@
+<template>
+    <lightning-card title="Event Information" icon-name="standard:event" variant="narrow">
+        <div class="slds-m-around_small">
+            <lightning-input type="text" label="Name" value={eventRecord.Name} name="Name" onchange={handleChange}
+                variant="standard" placeholder="Type here..."></lightning-input>
+
+            <c-custom-l-w-c-lookup object-api-name="Event_Organizer__c" field-api-name="Name" onselect={handleLookup}
+                label="Event Organizer" icon-name="standard:people"
+                parent-field="Event_Organizer__c"></c-custom-l-w-c-lookup>
+
+            <lightning-input type="datetime" value={eventRecord.Start_DateTime__c} label="Start Date"
+                onchange={handleChange} name="Start_DateTime__c" variant="standard"
+                placeholder="Type here..."></lightning-input>
+
+            <lightning-input type="datetime" value={eventRecord.End_Date_Time__c} label="End Date"
+                onchange={handleChange} name="End_Date_Time__c" variant="standard"
+                placeholder="Type here..."></lightning-input>
+
+            <lightning-input type="number" value={eventRecord.Max_Seats__c} label="Max Attendees"
+                onchange={handleChange} name="Max_Seats__c" variant="standard"
+                placeholder="Type here..."></lightning-input>
+
+            <c-custom-l-w-c-lookup object-api-name="Location__c" field-api-name="Name" onselect={handleLookup}
+                label="Event Location" icon-name="utility:location" parent-field="Location__c"></c-custom-l-w-c-lookup>
+
+            <lightning-input-rich-text type="text" value={eventRecord.Event_Detail__c} label="Event Details"
+                onchange={handleChange} name="Event_Detail__c" variant="standard"
+                placeholder="Type here..."></lightning-input-rich-text>
+        </div>
+
+        <div class="slds-m-around_small">
+            <lightning-button label="Cancel" onclick={handleCancelEvent}></lightning-button>
+            <lightning-button variant="brand" label="Create Event" onclick={handleSubmitEvent}></lightning-button>
+        </div>
+    </lightning-card>
+</template>
