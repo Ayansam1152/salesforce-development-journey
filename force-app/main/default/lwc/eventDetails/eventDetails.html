@@ -1,0 +1,43 @@
+<template>
+    <lightning-card icon-name="standard:event" variant="Narrow" title="Event Details">
+        <lightning-tabset active-tab-value="event" variant="scoped">
+            <lightning-tab label="Event Details" value="event">
+                <div class="slds-m-around_small">
+                    <lightning-record-form columns="2" layout-type="Full" object-api-name="Event__c"
+                        record-id={recordId} mode="readonly">
+                    </lightning-record-form>
+                </div>
+            </lightning-tab>
+
+            <lightning-tab label="Event Speakers" value="speaker" onactive={handleSpeakerActive}>
+                <template if:true={speakerList}>
+                    <lightning-datatable key-field="id" data={speakerList} columns={columns}
+                        show-row-number-column></lightning-datatable>
+                </template>
+
+                <template if:false={errors}>
+                    <template if:false={speakerList}>
+                        There are no speaker associated with the Event
+                    </template>
+                </template>
+            </lightning-tab>
+
+            <lightning-tab label="Event Location" value="location" onactive={handleLocationDetails}>
+                <template if:true={eventRec}>
+                    <lightning-formatted-address street={eventRec.Location__r.Street__c}
+                        city={eventRec.Location__r.City__c} province={eventRec.Location__r.State__c}
+                        postal-code={eventRec.Location__r.PostalCode__c}
+                        country={eventRec.Location__r.Country__c}></lightning-formatted-address>
+                </template>
+            </lightning-tab>
+
+            <lightning-tab label="Event Attendee" value="attendee" onactive={handleAttendeeDetails}>
+                <template if:true={attendeeList}>
+                    <lightning-datatable key-field="id" data={attendeeList} columns={columnsAttendee}
+                        show-row-number-column></lightning-datatable>
+                </template>
+            </lightning-tab>
+
+        </lightning-tabset>
+    </lightning-card>
+</template>
